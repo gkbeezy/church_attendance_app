@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Thanks - BSBC{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="overlay text-center">
+      <h2>Thanks for checking in!</h2>
+      <p>Your attendance has been recorded.</p>
+      <a class="btn btn-primary mt-3" href="{{ url_for('index') }}">Check-in another</a>
+      <a class="btn btn-outline-secondary mt-3 ms-2" href="{{ url_for('dashboard') }}">Go to Dashboard</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

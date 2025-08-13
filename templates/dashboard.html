@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - BSBC{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10">
+    <div class="overlay">
+      <h2 class="mb-3">Attendance Dashboard</h2>
+
+      <form class="row g-3 mb-4" method="get">
+        <div class="col-md-3">
+          <label class="form-label">Search Name/Phone</label>
+          <input type="text" class="form-control" name="q" value="{{ request.args.get('q','') }}">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Start Date</label>
+          <input type="date" class="form-control" name="start_date" value="{{ request.args.get('start_date','') }}">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">End Date</label>
+          <input type="date" class="form-control" name="end_date" value="{{ request.args.get('end_date','') }}">
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+          <button class="btn btn-primary me-2" type="submit">Filter</button>
+          <a class="btn btn-outline-secondary" href="{{ url_for('dashboard') }}">Clear</a>
+          <a class="btn btn-outline-primary ms-auto" href="{{ url_for('export_csv') }}?{{ request.query_string.decode() }}">Export CSV</a>
+        </div>
+      </form>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-3">
+          <div class="stat-card bg-light">
+            <div class="text-muted">Total Check-ins</div>
+            <div class="h4 mb-0">{{ (stats.total or 0) if stats else 0 }}</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card bg-light">
+            <div class="text-muted">Unique People</div>
+            <div class="h4 mb-0">{{ (stats.unique_people or 0) if stats else 0 }}</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card bg-light">
+            <div class="text-muted">Returning</div>
+            <div class="h4 mb-0">{{ (stats.returning or 0) if stats else 0 }}</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card bg-light">
+            <div class="text-muted">New Visitors</div>
+            <div class="h4 mb-0">{{ (stats.new_visitors or 0) if stats else 0 }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-striped align-middle">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Returning</th>
+              <th>Timestamp</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in rows %}
+            <tr>
+              <td>{{ row['id'] }}</td>
+              <td>{{ row['name'] }}</td>
+              <td>{{ row['phone'] }}</td>
+              <td>{{ row['is_returning']|capitalize }}</td>
+              <td>{{ row['timestamp'] }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-center text-muted">No records found.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
